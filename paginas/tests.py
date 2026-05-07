@@ -1,19 +1,38 @@
+#from django.test import TestCase
 from django.test import SimpleTestCase
+from django.urls import reverse
 
-class PaginasTests(SimpleTestCase):
+# Create your tests here.
+class PruebasPaginaDeInicio(SimpleTestCase):
+    def test_la_url_existe_en_la_ubicacion_correcta(self):
+        respuesta = self.client.get('/')
+        self.assertEqual(respuesta.status_code, 200)
 
-    def test_pagina_inicio_status_code(self):
-        response = self.client.get('/')
-        self.assertEqual(response.status_code, 200)
+    def test_url_disponible_por_nombre(self):
+        respuesta = self.client.get(reverse('pagina de inicio'))
+        self.assertEqual(respuesta.status_code, 200)
 
-    def test_pagina_acerca_de_status_code(self):
-        response = self.client.get('/acerca de/')
-        self.assertEqual(response.status_code, 200)
+    def test_nombre_correcto_de_la_plantilla(self):
+        respuesta = self.client.get(reverse("pagina de inicio"))
+        self.assertTemplateUsed(respuesta, "pagina de inicio.html")
 
-    def test_pagina_inicio_template(self):
-        response = self.client.get('/')
-        self.assertTemplateUsed(response, 'pagina de inicio.html')
+    def test_contenido_de_la_plantilla(self):
+        respuesta = self.client.get(reverse("pagina de inicio"))
+        self.assertContains(respuesta, "<h1>Página de inicio</h1>")
 
-    def test_pagina_acerca_de_template(self):
-        response = self.client.get('/acerca de/')
-        self.assertTemplateUsed(response, 'acerca de.html')
+class PruebasPaginaAcercaDe(SimpleTestCase):
+    def test_la_url_existe_en_la_ubicacion_correcta(self):
+        respuesta = self.client.get('/acerca de/')
+        self.assertEqual(respuesta.status_code, 200)
+
+    def test_url_disponible_por_nombre(self):
+        respuesta = self.client.get(reverse('acerca de'))
+        self.assertEqual(respuesta.status_code, 200)
+
+    def test_nombre_correcto_de_la_plantilla(self):
+        respuesta = self.client.get(reverse("acerca de"))
+        self.assertTemplateUsed(respuesta, "acerca de.html")
+
+    def test_contenido_de_la_plantilla(self):
+        respuesta = self.client.get(reverse("acerca de"))
+        self.assertContains(respuesta, "<h1>Página Acerca de</h1>")
